@@ -198,6 +198,11 @@ services:
   traefik:
     image: traefik:v3.7
     container_name: traefik
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     restart: always
     command: # CLI arguments
       # Enable Hub communication (open the port 9900 and 9901 by default)
