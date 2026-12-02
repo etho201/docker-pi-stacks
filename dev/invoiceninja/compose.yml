@@ -56,6 +56,11 @@ services:
     volumes:
       - ${VOLUME_DIR}/invoiceninja/public:/var/www/html/public
       - ${VOLUME_DIR}/invoiceninja/storage:/var/www/html/storage
+      - ./config/php/zz-nojit.ini:/usr/local/etc/php/conf.d/zz-nojit.ini:ro
+    # PHP 8.5.13 segfaults in the `artisan schedule:run` child every hourly tick;
+    # stop it dropping 440MB core files into the container's writable layer.
+    ulimits:
+      core: 0
     networks:
       - traefik
     depends_on:
